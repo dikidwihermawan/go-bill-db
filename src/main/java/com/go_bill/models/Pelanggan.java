@@ -1,4 +1,4 @@
-package com.go_bill.models.entities;
+package com.go_bill.models;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -17,11 +17,7 @@ public class Pelanggan {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private int kode;
     private String nama;
-    private String bulan;
-    private Integer tahun;
-    private double total;
-    private String metode;
-    private String tanggal_bayar;
-    private String catatan;
+    private String tagihan;
 }

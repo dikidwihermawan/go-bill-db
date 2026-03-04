@@ -1,19 +1,15 @@
 package com.go_bill.controllers;
 
-import com.go_bill.dto.PelangganDTO;
+import com.go_bill.dto.models.PelangganDTO;
 import com.go_bill.services.PelangganService;
-import jakarta.validation.Valid;
-import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/pelanggan")
 public class PelangganController {
-
     private final PelangganService pelangganService;
 
     public PelangganController(PelangganService pelangganService) {
@@ -22,28 +18,33 @@ public class PelangganController {
 
     @GetMapping
     public ResponseEntity<List<PelangganDTO>> getAllPelanggan() {
-        List<PelangganDTO> response = pelangganService.getAllPelanggan();
-        return ResponseEntity.ok(response);
+        List<PelangganDTO> pelangganDTO = pelangganService.getAllPelanggan();
+        return ResponseEntity.ok(pelangganDTO);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PelangganDTO> getPelangganById(@PathVariable Long id) {
-        PelangganDTO response = pelangganService.getPelangganById(id);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<PelangganDTO> getPelanggan(@PathVariable Long id) {
+        PelangganDTO pelangganDTO = pelangganService.getPelanggan(id);
+        return ResponseEntity.ok(pelangganDTO);
     }
 
     @PostMapping
-    public ResponseEntity<PelangganDTO> createPelanggan(@RequestBody @Valid PelangganDTO pelangganDTO) {
-        PelangganDTO response = pelangganService.createPelanggan(pelangganDTO);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<PelangganDTO> createPelanggan(@RequestBody PelangganDTO pelangganDTO) {
+        PelangganDTO pelangganDTO1 = pelangganService.createPelanggan(pelangganDTO);
+        return ResponseEntity.ok(pelangganDTO1);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PelangganDTO> updatePelanggan(@PathVariable Long id, @Valid @RequestBody PelangganDTO pelangganDTO) {
-        PelangganDTO response = pelangganService.editPelanggan(id,pelangganDTO);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<PelangganDTO> updatePelanggan(@PathVariable Long id, @RequestBody PelangganDTO pelangganDTO) {
+        PelangganDTO pelangganDTO1 = pelangganService.updatePelanggan(id, pelangganDTO);
+        return ResponseEntity.ok(pelangganDTO1);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletePelanggan(@PathVariable Long id) {
+        pelangganService.deletePelanggan(id);
+        return ResponseEntity.ok("Data has been deleted!");
+    }
 
 
 }
