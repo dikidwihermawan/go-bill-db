@@ -35,7 +35,15 @@ public class PelangganService {
     public PelangganDTO getPelanggan(Long id) {
         String sql = "SELECT * FROM tbl_pelanggan WHERE id=?";
         Map<String, Object> rows = jdbcQueryHelper.queryForSingleRow(sql, id);
+        if (rows == null) {
+            throw new ResourceNotFoundException("Data not found!");
+        }
+        return convertMapToDTO(rows);
+    }
 
+    public PelangganDTO getPelangganByKode(int kode) {
+        String sql = "SELECT * FROM tbl_pelanggan WHERE kode=?";
+        Map<String, Object> rows = jdbcQueryHelper.queryForSingleRow(sql, kode);
         if (rows == null) {
             throw new ResourceNotFoundException("Data not found!");
         }

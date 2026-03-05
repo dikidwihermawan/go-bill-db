@@ -24,7 +24,14 @@ public class PelangganController {
 
     @GetMapping("/{id}")
     public ResponseEntity<PelangganDTO> getPelanggan(@PathVariable Long id) {
+
         PelangganDTO pelangganDTO = pelangganService.getPelanggan(id);
+        return ResponseEntity.ok(pelangganDTO);
+    }
+
+    @GetMapping("/kode/{kode}")
+    public ResponseEntity<PelangganDTO> getPelangganByKode(@PathVariable int kode) {
+        PelangganDTO pelangganDTO = pelangganService.getPelangganByKode(kode);
         return ResponseEntity.ok(pelangganDTO);
     }
 

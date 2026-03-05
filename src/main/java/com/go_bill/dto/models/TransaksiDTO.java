@@ -12,7 +12,9 @@ import lombok.Setter;
 public class TransaksiDTO {
 
     private Long id;
-    private Long pelangganId;
+    private Long pelanggan_id;
+    private Integer kode_pelanggan;
+    private String nama_pelanggan;
     private String bulan;
     private Integer tahun;
     private double total;
